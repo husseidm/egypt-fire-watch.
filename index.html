@@ -34,7 +34,9 @@ C[id]=new Chart($(id),{type:t,data:{labels:lb,datasets:[{data:da,backgroundColor
 const E={i:Y.inc[0],ji:Y.inj[0],jd:Y.dead[0],p:G.reduce((a,g)=>a+g.p,0),m:Y.m[0],pl:Y.pl[0],c:Y.c[0],k:Y.k[0]};
 const O=G.map((g,i)=>i).sort((a,b)=>G[b].i-G[a].i);
 const map=L.map('map').setView([27,30.5],5.5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+const TS=[['https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png','&copy; OpenStreetMap &copy; CARTO'],['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}','Esri'],['https://tile.openstreetmap.org/{z}/{x}/{y}.png','&copy; OpenStreetMap']];let ti=0,te=0,tl;
+function addT(){tl=L.tileLayer(TS[ti][0],{attribution:TS[ti][1],maxZoom:12}).addTo(map);te=0;tl.on('tileerror',()=>{if(++te>3&&ti<TS.length-1){map.removeLayer(tl);ti++;addT()}})}
+addT();
 const M=G.map((g,i)=>g.la==null?null:L.circleMarker([g.la,g.lo],{radius:Math.max(5,Math.sqrt(g.i)/5),weight:1,color:'#fff',fillOpacity:.85}).addTo(map).bindTooltip(g.n+': '+f(g.i)).on('click',()=>go(i)));
 $('chips').innerHTML='<button class="chip" data-i="-1">الكل</button>'+O.map(i=>`<button class="chip" data-i="${i}">${G[i].n}</button>`).join('');
 $('tb').innerHTML=O.map(i=>`<tr data-i="${i}"><td>${G[i].n}</td><td>${f(G[i].i)}</td><td>${f(G[i].ji)}</td><td>${f(G[i].jd)}</td></tr>`).join('');
